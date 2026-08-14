@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading | GTA6 Access</title>
+  <meta name="description" content="Access loading.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --luxury-pink: #e0115f;
+      --luxury-orange: #ff6b35;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Montserrat', sans-serif;
+    }
+    
+    body {
+      font-family: var(--font-body);
+      background: url('load.jpg') center/cover no-repeat fixed;
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 5, 8, 0.85);
+      z-index: 1;
+    }
+    
+    .loading-container {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 400px;
+      padding: 2rem;
+    }
+    
+    .brand-mark {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      letter-spacing: 0.2em;
+      background: linear-gradient(135deg, var(--luxury-pink), var(--luxury-orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+    }
+    
+    .loading-bar-container {
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    
+    .loading-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--luxury-pink), var(--luxury-orange));
+      width: 0%;
+      animation: load 10s ease-in-out forwards;
+      box-shadow: 0 0 10px rgba(224, 17, 95, 0.5);
+    }
+    
+    .loading-text {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 0.5s forwards;
+    }
+    
+    .loading-percent {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--luxury-pink);
+      letter-spacing: 0.1em;
+      opacity: 0;
+      animation: fadeIn 1s ease 0.5s forwards;
+    }
+    
+    .status-text {
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.3);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 1s ease 1s forwards;
+    }
+    
+    @keyframes load {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    
+    @media (max-width: 480px) {
+      .brand-mark {
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-container">
+    <div class="brand-mark">GTAVI</div>
+    <div class="loading-text">Loading Experience</div>
+    <div class="loading-percent">0%</div>
+    <div class="loading-bar-container">
+      <div class="loading-bar"></div>
+    </div>
+    <div class="status-text">Please Wait</div>
+  </div>
+  
+  <script>
+    let percent = 0;
+    const percentEl = document.querySelector('.loading-percent');
+    const interval = setInterval(() => {
+      percent += 1;
+      if (percent >= 100) {
+        percent = 100;
+        clearInterval(interval);
+        setTimeout(() => {
+          window.location.href = 'main.html';
+        }, 500);
+      }
+      percentEl.textContent = percent + '%';
+    }, 100);
+  </script>
+</body>
+</html>
